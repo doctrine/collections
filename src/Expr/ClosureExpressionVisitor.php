@@ -196,12 +196,12 @@ class ClosureExpressionVisitor extends ExpressionVisitor
             Comparison::IN => function ($object) use ($field, $value): bool {
                 $fieldValue = ClosureExpressionVisitor::getObjectFieldValue($object, $field, $this->accessRawFieldValues);
 
-                return in_array($fieldValue, $value, is_scalar($fieldValue));
+                return in_array($fieldValue, $value, $fieldValue === null || is_scalar($fieldValue));
             },
             Comparison::NIN => function ($object) use ($field, $value): bool {
                 $fieldValue = ClosureExpressionVisitor::getObjectFieldValue($object, $field, $this->accessRawFieldValues);
 
-                return ! in_array($fieldValue, $value, is_scalar($fieldValue));
+                return ! in_array($fieldValue, $value, $fieldValue === null || is_scalar($fieldValue));
             },
             Comparison::CONTAINS => fn ($object): bool => str_contains((string) self::getObjectFieldValue($object, $field, $this->accessRawFieldValues), (string) $value),
             Comparison::MEMBER_OF => function ($object) use ($field, $value): bool {
