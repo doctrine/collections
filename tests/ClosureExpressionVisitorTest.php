@@ -279,6 +279,30 @@ class ClosureExpressionVisitorTest extends TestCase
         self::assertFalse($closure(new TestObject('04')));
     }
 
+    public function testWalkInComparisonDoesNotMatchNullWithEmptyValues(): void
+    {
+        $closure = $this->visitor->walkComparison($this->builder->in('foo', [0, '', false, []]));
+
+        self::assertFalse($closure(new TestObject(null)));
+        self::assertTrue($closure(new TestObject(0)));
+
+        $closure = $this->visitor->walkComparison($this->builder->in('foo', [0, null]));
+
+        self::assertTrue($closure(new TestObject(null)));
+    }
+
+    public function testWalkNotInComparisonDoesNotMatchNullWithEmptyValues(): void
+    {
+        $closure = $this->visitor->walkComparison($this->builder->notIn('foo', [0, '', false, []]));
+
+        self::assertTrue($closure(new TestObject(null)));
+        self::assertFalse($closure(new TestObject(0)));
+
+        $closure = $this->visitor->walkComparison($this->builder->notIn('foo', [0, null]));
+
+        self::assertFalse($closure(new TestObject(null)));
+    }
+
     public function testWalkNotInComparisonObjects(): void
     {
         $closure = $this->visitor->walkComparison($this->builder->notIn('foo', [new TestObject(1), new TestObject(2), new TestObject(4)]));
