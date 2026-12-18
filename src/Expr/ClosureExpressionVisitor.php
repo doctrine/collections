@@ -208,7 +208,7 @@ class ClosureExpressionVisitor extends ExpressionVisitor
                 $fieldValues = ClosureExpressionVisitor::getObjectFieldValue($object, $field, $this->accessRawFieldValues);
 
                 if (! is_array($fieldValues)) {
-                    $fieldValues = iterator_to_array($fieldValues);
+                    $fieldValues = iterator_to_array($fieldValues, false);
                 }
 
                 return in_array($value, $fieldValues, true);

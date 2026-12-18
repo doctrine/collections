@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Doctrine\Tests\Common\Collections;
 
+use AppendIterator;
 use ArrayAccess;
 use ArrayIterator;
 use Doctrine\Common\Collections\Expr\ClosureExpressionVisitor;
@@ -332,6 +333,17 @@ class ClosureExpressionVisitorTest extends TestCase
         self::assertFalse($closure(new TestObject([1, 3, 5])));
         self::assertFalse($closure(new TestObject([1, '02'])));
         self::assertFalse($closure(new TestObject(new ArrayIterator([4]))));
+    }
+
+    public function testMemberOfKeepsValuesWithRepeatedIteratorKeys(): void
+    {
+        $values = new AppendIterator();
+        $values->append(new ArrayIterator([2]));
+        $values->append(new ArrayIterator([3]));
+
+        $closure = $this->visitor->walkComparison($this->builder->memberOf('foo', 2));
+
+        self::assertTrue($closure(new TestObject($values)));
     }
 
     public function testWalkStartsWithComparison(): void
