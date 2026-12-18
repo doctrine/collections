@@ -15,7 +15,8 @@ arrays of data. Here is an example using the simple
 
     $collection = new ArrayCollection([1, 2, 3]);
 
-    $filteredCollection = $collection->filter(static fn ($element): bool => $element > 1); // [2, 3]
+    $filteredCollection = $collection->filter(static fn ($element): bool => $element > 1);
+    $filteredCollection->toArray(); // [1 => 2, 2 => 3]
 
 Collection Methods
 ------------------
@@ -171,7 +172,8 @@ The order and keys of the elements are preserved.
 .. code-block:: php
     $collection = new ArrayCollection([1, 2, 3]);
 
-    $filteredCollection = $collection->filter(static fn ($element): bool => $element > 1); // [2, 3]
+    $filteredCollection = $collection->filter(static fn ($element): bool => $element > 1);
+    $filteredCollection->toArray(); // [1 => 2, 2 => 3]
 
 forAll
 ^^^^^^
@@ -253,7 +255,9 @@ Partitions this collection in two collections according to a predicate. Keys are
 .. code-block:: php
     $collection = new ArrayCollection([1, 2, 3]);
 
-    $mappedCollection = $collection->partition(static fn ($key, $value): bool => $value > 1); // [[2, 3], [1]]
+    [$matches, $nonMatches] = $collection->partition(static fn ($key, $value): bool => $value > 1);
+    $matches->toArray(); // [1 => 2, 2 => 3]
+    $nonMatches->toArray(); // [0 => 1]
 
 remove
 ^^^^^^
@@ -263,7 +267,8 @@ Removes the element at the specified index from the collection.
 .. code-block:: php
     $collection = new ArrayCollection([1, 2, 3]);
 
-    $collection->remove(0); // [2, 3]
+    $removed = $collection->remove(0); // 1
+    $collection->toArray(); // [1 => 2, 2 => 3]
 
 removeElement
 ^^^^^^^^^^^^^
@@ -293,7 +298,7 @@ Extracts a slice of $length elements starting at position $offset from the Colle
 .. code-block:: php
     $collection = new ArrayCollection([0, 1, 2, 3, 4, 5]);
 
-    $slice = $collection->slice(1, 2); // [1, 2]
+    $slice = $collection->slice(1, 2); // [1 => 1, 2 => 2]
 
 toArray
 ^^^^^^^
