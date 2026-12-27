@@ -62,6 +62,10 @@ class ClosureExpressionVisitor extends ExpressionVisitor
             [$field, $subField] = explode('.', $field, 2);
             $object             = self::getObjectFieldValue($object, $field, $accessRawFieldValues);
 
+            if ($object === null) {
+                return null;
+            }
+
             return self::getObjectFieldValue($object, $subField, $accessRawFieldValues);
         }
 
