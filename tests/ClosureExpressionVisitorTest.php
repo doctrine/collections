@@ -42,6 +42,16 @@ class ClosureExpressionVisitorTest extends TestCase
         $this->assertFalse($closure(new TestObject(new TestObject(2))));
     }
 
+    public function testEmbeddedObjectComparisonWithNullParent(): void
+    {
+        $closure = $this->visitor->walkComparison($this->builder->eq('foo.foo', 1));
+        $this->assertFalse($closure(new TestObject(null)));
+        $this->assertFalse($closure(['foo' => null]));
+
+        $closure = $this->visitor->walkComparison($this->builder->isNull('foo.foo'));
+        $this->assertTrue($closure(new TestObject(null)));
+    }
+
     public function testGetEmbeddedObjectFieldValueAccessingRawValue(): void
     {
         $object = new TestObject(new TestObjectPrivatePropertyOnly(42));
