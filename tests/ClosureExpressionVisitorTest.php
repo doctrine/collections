@@ -202,6 +202,8 @@ class ClosureExpressionVisitorTest extends TestCase
         self::assertFalse($closure(new TestObject([1, 3, 5])));
         self::assertFalse($closure(new TestObject([1, '02'])));
         self::assertFalse($closure(new TestObject(new ArrayIterator([4]))));
+        self::assertFalse($closure(new TestObject(null)));
+        self::assertFalse($closure(new TestObject(2)));
     }
 
     public function testWalkStartsWithComparison(): void
