@@ -16,6 +16,7 @@ use function explode;
 use function func_num_args;
 use function in_array;
 use function is_array;
+use function is_iterable;
 use function is_scalar;
 use function iterator_to_array;
 use function sprintf;
@@ -137,6 +138,10 @@ final class ClosureExpressionVisitor extends ExpressionVisitor
             Comparison::CONTAINS => static fn (object|array $object): bool => str_contains((string) self::getObjectFieldValue($object, $field), (string) $value),
             Comparison::MEMBER_OF => static function (object|array $object) use ($field, $value): bool {
                 $fieldValues = ClosureExpressionVisitor::getObjectFieldValue($object, $field);
+
+                if (! is_iterable($fieldValues)) {
+                    return false;
+                }
 
                 if (! is_array($fieldValues)) {
                     $fieldValues = iterator_to_array($fieldValues);
