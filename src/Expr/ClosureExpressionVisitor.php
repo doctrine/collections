@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Doctrine\Common\Collections\Expr;
 
 use Closure;
+use DateTimeInterface;
 use Doctrine\Deprecations\Deprecation;
 use Override;
 use ReflectionClass;
@@ -103,7 +104,14 @@ final class ClosureExpressionVisitor extends ExpressionVisitor
             $aValue = ClosureExpressionVisitor::getObjectFieldValue($a, $name);
             $bValue = ClosureExpressionVisitor::getObjectFieldValue($b, $name);
 
-            if ($aValue === $bValue) {
+            // Distinct DateTime instances for the same instant are not
+            // identical, but they tie and the next ordering should decide.
+            if (
+                $aValue === $bValue
+                || $aValue instanceof DateTimeInterface
+                && $bValue instanceof DateTimeInterface
+                && ($aValue <=> $bValue) === 0
+            ) {
                 return $next($a, $b);
             }
 
