@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Doctrine\Tests\Common\Collections;
 
 use ArrayIterator;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\Expr\ClosureExpressionVisitor;
 use Doctrine\Common\Collections\Expr\Comparison;
 use Doctrine\Common\Collections\Expr\CompositeExpression;
@@ -432,6 +433,21 @@ class ClosureExpressionVisitorTest extends TestCase
         self::assertEquals('a', $objects[0]->bar);
         self::assertEquals('b', $objects[1]->bar);
         self::assertEquals('c', $objects[2]->bar);
+    }
+
+    public function testSortDelegateWithEqualDateTimes(): void
+    {
+        $objects = [
+            new TestObject(new DateTimeImmutable('2024-12-10 16:04:11'), 5),
+            new TestObject(new DateTimeImmutable('2024-12-10 16:04:11'), 6),
+        ];
+        $sort    = ClosureExpressionVisitor::sortByField('bar', -1);
+        $sort    = ClosureExpressionVisitor::sortByField('foo', -1, $sort);
+
+        usort($objects, $sort);
+
+        self::assertSame(6, $objects[0]->bar);
+        self::assertSame(5, $objects[1]->bar);
     }
 
     public function testArrayComparison(): void
