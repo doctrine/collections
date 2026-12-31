@@ -40,7 +40,7 @@
     "require-dev": {
         "ext-json": "*",
         "doctrine/coding-standard": "^14",
-        "phpstan/phpstan": "2.4.0",
+        "phpstan/phpstan": "2.4.1",
         "phpstan/phpstan-phpunit": "2.1.11",
         "phpunit/phpunit": "^10.5.58 || ^11.5.42 || ^12.4"
     },
